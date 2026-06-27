@@ -1,0 +1,10 @@
+{
+  "name": "早安 · 睡眠打卡",
+  "short_name": "早安",
+  "description": "记录每天几点睡、几点醒，以及睡眠时长。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ed",
+  "theme_color": "#f5f3ed",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

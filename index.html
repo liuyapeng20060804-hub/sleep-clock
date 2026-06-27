@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <meta name="description" content="记录每天几点睡、几点醒，以及睡眠时长。" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>早安 · 睡眠打卡</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayLabel"></p>
+        <h1 id="greeting">早安</h1>
+      </div>
+      <button class="install-button" id="installButton" aria-label="安装应用">安装到手机</button>
+    </header>
+
+    <section class="hero-card" aria-labelledby="statusTitle">
+      <div class="orb" aria-hidden="true"><span>☾</span></div>
+      <p class="status-kicker">当前状态</p>
+      <h2 id="statusTitle">今天还没有记录</h2>
+      <p class="status-copy" id="statusCopy">睡前和醒来时，各点一次就好。</p>
+      <div class="action-grid">
+        <button class="action-button sleep" id="sleepButton">
+          <span class="action-icon">☾</span>
+          <span><strong>准备睡觉</strong><small>记录现在的时间</small></span>
+        </button>
+        <button class="action-button wake" id="wakeButton">
+          <span class="action-icon">☀</span>
+          <span><strong>我醒了</strong><small>记录现在的时间</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="睡眠统计">
+      <article><span>最近睡眠</span><strong id="lastDuration">—</strong><small>小时</small></article>
+      <article><span>本周平均</span><strong id="weekAverage">—</strong><small>小时</small></article>
+      <article><span>连续记录</span><strong id="streak">0</strong><small>天</small></article>
+    </section>
+
+    <section class="calendar-card">
+      <div class="section-heading">
+        <button class="month-nav" id="prevMonth" aria-label="上个月">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button class="month-nav" id="nextMonth" aria-label="下个月">›</button>
+      </div>
+      <div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div class="calendar" id="calendar"></div>
+      <div class="legend"><span><i class="dot complete"></i>完整记录</span><span><i class="dot partial"></i>单次记录</span></div>
+    </section>
+
+    <section class="history-card">
+      <div class="section-heading history-heading">
+        <div><p class="eyebrow">最近记录</p><h2>睡眠明细</h2></div>
+        <button class="text-button" id="addButton">＋ 补录</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm">
+      <div class="dialog-heading"><h2 id="dialogTitle">补录睡眠</h2><button type="button" id="closeDialog" class="close-button" aria-label="关闭">×</button></div>
+      <input type="hidden" id="editId" />
+      <label>入睡时间<input id="sleepInput" type="datetime-local" required /></label>
+      <label>醒来时间<input id="wakeInput" type="datetime-local" required /></label>
+      <p class="form-error" id="formError"></p>
+      <div class="dialog-actions">
+        <button type="button" id="deleteButton" class="danger-button" hidden>删除</button>
+        <button type="button" id="cancelDialog" class="secondary-button">取消</button>
+        <button type="submit" class="primary-button">保存记录</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="installDialog">
+    <div class="install-help">
+      <div class="dialog-heading"><h2>安装到手机</h2><button type="button" id="closeInstall" class="close-button" aria-label="关闭">×</button></div>
+      <div id="installInstructions"></div>
+      <button type="button" id="confirmInstall" class="primary-button full-button">知道了</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
